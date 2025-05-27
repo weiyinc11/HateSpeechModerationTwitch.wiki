@@ -6,7 +6,7 @@ Following the exploration of OCMP43's listed platforms (details can be found in 
 
 [In-depth summary and Experimental Design can be found here.](https://github.com/weiyinc11/ContentModerationAudit/wiki/Twitch-and-Discord-Platform-Summary-and-Experimental-Design)
  
-1.  [Discord](https://github.com/weiyinc11/ContentModerationAudit/wiki/Discord-Platform-Exploration)
+1.  [Discord](https://github.com/weiyinc11/HateSpeechModerationTwitch/wiki/Discord-Platform-Exploration)
 2.  Reddit
 3.  [Twitch](https://github.com/weiyinc11/ContentModerationAudit/wiki/Twitch-Platform-Exploration)
 
