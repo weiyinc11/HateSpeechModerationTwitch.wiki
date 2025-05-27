@@ -1,4 +1,4 @@
-# Welcome to the ContentModerationAudit wiki!
+# Welcome to the HateSpeechModerationTwitch wiki!
 ***
 
 ## Resources
