@@ -4,7 +4,7 @@
 ## Resources
 Following the exploration of OCMP43's listed platforms (details can be found in `/resources`), the following platforms provided the most promise with regards to its ability to support our experimental needs such as Moderation System Customizations and a controlled lab environment:
 
-[In-depth summary and Experimental Design can be found here.](https://github.com/weiyinc11/ContentModerationAudit/wiki/Twitch-and-Discord-Platform-Summary-and-Experimental-Design)
+[In-depth summary and Experimental Design can be found here.](https://github.com/weiyinc11/HateSpeechModerationTwitch/wiki/Twitch-and-Discord-Platform-Summary-and-Experimental-Design)
  
 1.  [Discord](https://github.com/weiyinc11/HateSpeechModerationTwitch/wiki/Discord-Platform-Exploration)
 2.  Reddit
