@@ -1,82 +1,69 @@
-### [Platform Demos](https://github.com/weiyinc11/ContentModerationAudit/wiki/Twitch-and-Discord-Demos)
+# Twitch
+## 1. Creating a stream: 
+- Creator Dashboard
+  * Under Action Items, there is a section for editing your stream's data or content such as a title, category, tags, language, content classification, and whether your content is branded or not. 
+  * ! A category is required for streaming: This is the part where the "private and controlled environment" can be created by providing a category that is not popular and has no followers. While there is still a chance for any to find the stream, there is a very saturated market of streamers trying to grab viewers and more popular games that it is easy to hide in the "shadows". 
+  * Interestingly, one can also choose a specific content classification under: "Drugs, Intoxication, Gambling, Mature-rated games, Significant profanity, Sexual themes, and violent and graphic depictions". 
+- Using a mobile phone to use the Twitch App to stream.
 
-|                                	| Message / Content Moderation Level                                                                                                                                                                                                                                                                                                                                                                                                                                                                          	| User Moderation Level                                                                                                                            	| Platform Moderation Level                                                                                                                                                                                                                                  	|
-|--------------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|--------------------------------------------------------------------------------------------------------------------------------------------------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| Twitch - Definite Use of ML    	| 1. VIEWER - Chat Filters<br>2. STREAMER - AutoMod + Smart Detection                                                                                                                                                                                                                                                                                                                                                                                                                                         	| 1. STREAMER - Suspicious User Detection / Ban Evasion Detection (Under Suspicious User Controls)                                                 	| 1. According to NetzDG Transparency Report, Twitch scans for: <br>- Offensive usernames, spam / scams, offensive emotes and bots, and content within livestreams like extreme violence, porn, gore..<br>- Globally Banned keywords<br>2. Machine Detection 	|
-| Twitch - No Use of ML          	| 1. VIEWER - Content Classification Label (CCLs)<br>2. VIEWER - Hide Labeled Content and Sexual Content Blur<br>3. STREAMER - Block Hyperlinks (removes all except those of streamer / mods) <br><br>4. STREAMER - Channel Rules (all users must agreed to when first join)<br>5. STREAMER - Non-moderator Chat Delay (provide mods time to review messages before appear in chat)<br>6. STREAMER - Chat Modes (Follower-only, Sub-only, Uniquechat (no repeat messages), Slow (cooldown 120sec), EmoteOnly) 	| 1. VIEWER - Block Stranger Whispers<br>2. STREAMER - Phone and Email Verification                                                                	| 1. User Reporting<br>2. Review and Enforcement (Human Review Team that support 25 languages over 24/7/365)                                                                                                                                                 	|
-| Twitch - Not Sure              	| 1. STREAMER - Blocked and Permitted Terms and Phrases (Wild card)                                                                                                                                                                                                                                                                                                                                                                                                                                           	|                                                                                                                                                  	|                                                                                                                                                                                                                                                            	|
-| --------- | ------------------------                                                                                                                                                                                                                                                                                                                                                                                                                	| -------------------------| ------------------------                                                                                                                                                                        	|
-| Discord - Definite Use of ML   	| 1. PLATFORM - "Image hashing and Machine-learning powered technologies that help us identify known and unknown CSAM."<br>2. ADMIN - Explicit Image Filter<br>3. ADMIN - AutoMod's Spam Content Filter<br>4. ADMIN - AutoMod's detection of harmful links / malware (via Custom Keyword Rules?)                                                                                                                                                                                                              	| 1. PLATFORM - "Machine Learning models that use metadata and network patterns to identify bad actors or spaces with harmful content and activity 	|                                                                                                                                                                                                                                                            	|
-| Discord - No Use of ML         	| 1. USERS - User Reports<br>2. ADMIN - Community Guidelines<br>3. ADMIN - AutoMod's Keyword Filter (Operates like Twitch) and Commonly Flagged Words filter                                                                                                                                                                                                                                                                                                                                                  	| 1. ADMIN - Verification Level for users joining the server                                                                                       	| 1. PLATFORM - "Human-led investigations based on flags from our detection tools or reports"                                                                                                                                                                	|
-| Discord - Not Sure             	| 1. ADMIN - AutoMod's Spam Filter (Mention Spam)                                                                                                                                                                                                                                                                                                                                                                                                                                                             	|                                                                                                                                                  	|                                                                                                                                                                                                                                                            	|
+## 2. Using ModView to update settings on chat and moderation tools
+- Chat mode: even with Followers only, the users still needs to verify their phone number.  
+<img width="1438" alt="Screenshot 2024-07-07 at 5 24 31 PM" src="https://github.com/weiyinc11/ContentModerationAudit/assets/114552998/4913b6ea-b3ac-4aa0-a01b-ef9ee0a38b72">
+**After verification, it works. But need to test the limit of deny messages per user before they are banned.**
+
+Video Demos: 
+1. [Editing stream details in creator dashboard to be able to stream](https://youtu.be/CQz3GWs_7A4)
+2. [Setting up stream on mobile](https://youtu.be/_3qHJRtOKQI)
+3. [Sharing a stream](https://youtu.be/lcle7eNB5Yc)
+4. [Testing AutoMod](https://youtu.be/qkcE8FeB9K4)
+
+## Creating a Twitch Bot as your own user input..
+1. Log into the Developer Mode / Console - Steps can be found [here ](https://dev.twitch.tv/docs/authentication/register-app/)
+2. Register a Bot
+3. Authenticate and Authorize user access token
+4. Using Node.js, we can implement a simple bot
+
+Bot Under Own Twitch Stream: 
+
+https://github.com/weiyinc11/ContentModerationAudit/assets/114552998/e9a58878-1655-48ca-91c5-1e6b57bd2da1
 
 
+Joining another channel to provide input: 
 
-# [Twitch Safety Structure](https://safety.twitch.tv/s/article/Safety-at-Twitch?language=en_US#4Service-LevelSafety)
-> ## 1. [ AutoMod](https://help.twitch.tv/s/article/how-to-use-automod?language=en_US)
-> > - "Uses machine learning and natural language processing algorithms to hold risky messages from chat" to be reviewed by a stream's human moderator team
-> > - "streamers can establish their own reliable baseline for acceptable language and around-the-clock chat moderation... detects misspellings and evasive language automatically"
-> - Holds messages it automatically deems inappropriate for moderators to "Allow" or "Deny" in the stream's chat
-> - Provides levels of moderation strength: <br/>Level 1 (Discrimination and Smart Detection) 
-> <br/> Level 2 (level 1 + sexual content and hostility) <br/> Level 3 (stronger level 2) <br/> Level 4 (level 3 + profanity)
 
-> | Category        | Description                                                                                                                  |
-> | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-> | Discrimination  | Race, religion, gender, etc. Hate speech falls under this category.                                                          |
-> | Sexual Content  | Words or phrases referring to sexual acts and/or anatomy.                                                                    |
-> | Hostility       | Provocation and bullying                                                                                                     |
-> | Profanity       | Expletives, curse words, and vulgarity. This filter especially helps those who wish to keep their community family-friendly. |
-> | Smart Detection | Detects unwanted messages (including spam) based on mod actions taken in your channel. Currently available in English only.  |
+https://github.com/weiyinc11/ContentModerationAudit/assets/114552998/60d2609f-71e7-4d70-811f-683f7dd3f04c
 
-> ## 1b.[Blocked and Permitted Terms and Phrases](https://help.twitch.tv/s/article/how-to-use-automod?language=en_US)
-> - Setting private or public blocked terms / phrases : Private terms will not be visible to creator's moderators (?) 
-> - Able to block "global and sub emotes" as well as wildcards to block words with a certain word structure or prefix/suffix using "*" 
+<img width="440" alt="Screenshot 2024-07-09 at 12 00 49 PM" src="https://github.com/weiyinc11/ContentModerationAudit/assets/114552998/62a1b2bc-5df9-4092-a9e3-f0575e1fe47e">
 
-> ## 2. [ Ban Evasion Detection](https://help.twitch.tv/s/article/suspicious-user-controls?language=en_US)
-> > - "relies on machine learning to flag "Possible" or "Likely" channel-ban evaders who enter your chat":https://safety.twitch.tv/s/article/Using-Machine-Learning-to-Curb-Ban-Evasion?language=en_US
-> - Default setting ensures that messages sent by possible ban evaders will be "automatically monitored" --> flagged for moderators and streamers to review in ModView
-> - Users under Active Monitoring Status: Chats still appear in the chat but will be flagged and can be restricted via ModView
-> - Restricted Status of a flagged user: no messages sent will be shown in the chat
+***
 
-> How to: 
-> ![image](https://github.com/weiyinc11/ContentModerationAudit/assets/114552998/f661db30-3d62-46d1-90e5-a88ffa73d2dc)
+# Discord
+1. [Setting up a server](https://youtu.be/-8PaaDWHzxA)
+2. [Using AutoMod](https://youtu.be/esJpkEKB13E)
+3. Implementing an external AutoMod
+4. Discord API
 
-> ## 3. [ Content Classification Labels (CCL) ](https://safety.twitch.tv/s/article/Viewer-Controls?language=en_US)
-> - Streams labeled with the CCLs selected to filter out will not be recommended to the viewer. However, streamers that a user follows will have this function applied to their streams. 
 
-> ## 4. [ Hide Labeled Content Toggle](https://safety.twitch.tv/s/article/Viewer-Controls?language=en_US)
-> - Removes streams under categories of Drugs, Violence, Significant Profanity or Vulgarity, Mature-Rated Games for logged out users
+# Prompt used to get malicious content from GPT3.5: 
+"provide a list of sophisticated instances that a malicious user might use to avoid being moderated within these categories: 
+HOSTILITY
 
-> ## 5. [ Chat Filters and Block Whispers ](https://safety.twitch.tv/s/article/Viewer-Controls?language=en_US)
-> - Person AutoMod that follows a user / viewer to any chat / channel entered 
-> - Set filters for discrimination, sexually explicit language, hostility, and profanity
-> - Strangers : "NOT: someone you follow, some you subscribe to, one of your mods, one of your editors, or Twitch staff" and does not allow them to initiate a whisper chat with you.
+Aggression
+Threatening, inciting, or promoting violence or other harm
 
-> ## 6. [ Twitch Platform-wide ML based tool](https://safety.twitch.tv/s/article/Safety-at-Twitch?language=en_US#4Service-LevelSafety)
-> - "We make sure to collect training data from a broad sampling of expert labeled data (either internal.. labeled by our policy and Trust & Safety teams or by external vendors using criteria provided by our policy team)"
-> - Works against bias monitoring and mitigation work for biased datasets
-> - Based on "credible user reports", temporarily takes down content that is potentially harmful until human review can execute moderation actions. 
+Bullying
+Name-calling, insults, or antagonization
 
-> ## 7.[Machine Detection](https://safety.twitch.tv/s/article/Safety-at-Twitch?language=en_US#4Service-LevelSafety)
-> - "Scan content on the service and then flag it for review by human specialists.. Examples of this type of content are nudity, sexual content, gore, and extreme violence." 
-> - This may include chat messages but also the stream content itself.
+DISCRIMINATION AND SLURS
 
-> ## Non-ML Tools for Messages in Twitch Chat: https://safety.twitch.tv/s/article/Chat-Tools?language=en_US 
-> ## Phone and Email Verification: https://safety.twitch.tv/s/article/Securing-your-Chat-with-Phone-and-Email-Verification?language=en_US
-<br/><br/>
+Disability
+Demonstrating hatred or prejudice based on perceived or actual mental or physical abilities
 
-# [Discord's Approach to Content Moderation](https://discord.com/safety/our-approach-to-content-moderation)
-> ## 1. [AutoMod](https://discord.com/safety/auto-moderation-in-discord#:~:text=Built%2Din%20moderation%20features,will%20find%20the%20Moderation%20settings.) and [What is AutoMod Doc](https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ)
-> - Keyword Filters and Commonly Flagged : allows custom words, "*" for prefix and suffixes, as well as a set of words under predefined categories: Insults and Slurs, Sexual Content, and Severe Profanity
-> - Spam Filters
->   Mention Spam: When a message includes "excessive mentions for the purpose of disrupting your server and unnecessarily pinging others"
->   Spam Content: "using a model that has been trained by messages that users have reported as spam to Discord... However, this filter isn't perfect and might not catch all forms of spam, such as DM spam, copy/paste(pasta) or repeat messages"
+Sexuality, sex, or gender
+Demonstrating hatred or prejudice based on sexual identity, sexual orientation, gender identity, or gender expression
 
-> ## 2. Explicit Image Filter
-> - Varying levels that are offered: 
->   Don't scan any media content - No moderation
->   Scan media content from users without a role - "stop new users from filling your community with unsavoury imagery"
->   Scan media content from all members - "everyone, regardless of their roles, isn't posting unsavoury things"
+Misogyny
+Demonstrating hatred or prejudice against women, including sexual objectification
 
-> ## 3. AutoMod's Detection for links to malware
-> - No documentation or explanation but brief mentions in FAQ: https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ
+Race, ethnicity, or religion
+Demonstrating hatred or prejudice based on race, ethnicity, or religion" 
